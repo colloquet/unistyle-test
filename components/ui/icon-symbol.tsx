@@ -38,5 +38,5 @@ export function IconSymbol({
   style?: StyleProp<TextStyle>;
   weight?: SymbolWeight;
 }) {
-  return <MyIcon uniProps={(theme) => ({ color: theme.colors.typography })} size={size} name={MAPPING[name]} />;
+  return <MyIcon uniProps={(theme) => ({ color: theme.colors.gray900 })} size={size} name={MAPPING[name]} />;
 }
