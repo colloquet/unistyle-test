@@ -1,10 +1,9 @@
 // Fallback for using MaterialIcons on Android and web.
 
-import MyIcon from '@/components/my-icon';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { SymbolViewProps, SymbolWeight } from 'expo-symbols';
+import { SymbolViewProps } from 'expo-symbols';
 import { ComponentProps } from 'react';
-import { OpaqueColorValue, type StyleProp, type TextStyle } from 'react-native';
+import { useUnistyles } from 'react-native-unistyles';
 
 type IconMapping = Record<SymbolViewProps['name'], ComponentProps<typeof MaterialIcons>['name']>;
 type IconSymbolName = keyof typeof MAPPING;
@@ -26,17 +25,9 @@ const MAPPING = {
  * This ensures a consistent look across platforms, and optimal resource usage.
  * Icon `name`s are based on SF Symbols and require manual mapping to Material Icons.
  */
-export function IconSymbol({
-  name,
-  size = 24,
-  color,
-  style,
-}: {
-  name: IconSymbolName;
-  size?: number;
-  color: string | OpaqueColorValue;
-  style?: StyleProp<TextStyle>;
-  weight?: SymbolWeight;
-}) {
-  return <MyIcon uniProps={(theme) => ({ color: theme.colors.gray900 })} size={size} name={MAPPING[name]} />;
+export function IconSymbol({ name, size = 24, focused }: { name: IconSymbolName; size?: number; focused: boolean }) {
+  const { theme } = useUnistyles();
+  return (
+    <MaterialIcons color={focused ? theme.colors.gray900 : theme.colors.gray200} size={size} name={MAPPING[name]} />
+  );
 }
